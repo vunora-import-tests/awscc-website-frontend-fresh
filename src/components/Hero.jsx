@@ -1,7 +1,11 @@
 import { motion } from 'framer-motion';
 import { Cloud, Users, Zap, Globe, ArrowRight, Server, Database, Shield, Cpu } from 'lucide-react';
+import { fetchPage, useFields, useVunoraEditScope } from '../lib/vunora';
 
 const Hero = () => {
+  const { data: cmsPage } = fetchPage('app');
+  const f = useFields(cmsPage);
+  useVunoraEditScope(cmsPage, "src/components/Hero.jsx");
   const floatingElements = [
     { icon: Cloud, delay: 0, x: 100, y: 50, color: 'text-aws-orange' },
     { icon: Server, delay: 0.5, x: -80, y: 80, color: 'text-blue-400' },
@@ -92,8 +96,8 @@ const Hero = () => {
             <div className="flex items-center justify-center mb-6">
               <div className="bg-white/10 backdrop-blur-sm p-3 rounded-2xl shadow-2xl border border-white/20">
                 <img 
-                  src="/logo.jpg" 
-                  alt="AWS Cloud Club Logo" 
+                  src={f.hero_image_src_1 ?? '/logo.jpg'} 
+                  alt={f.hero_image_alt_1 ?? 'AWS Cloud Club Logo'} 
                   className="w-16 h-16 rounded-xl object-cover"
                 />
               </div>
@@ -101,20 +105,20 @@ const Hero = () => {
 
             <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-4">
               <span className="block bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
-                AWS Cloud Club
+                {f.hero_text_1 ?? 'AWS Cloud Club'}
               </span>
             </h1>
 
             <div className="flex items-center justify-center space-x-2 mb-2">
               <div className="h-1 w-6 sm:w-8 md:w-12 bg-aws-orange rounded"></div>
               <span className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-semibold text-aws-orange">
-                Sharda University
+                {f.hero_text_2 ?? 'Sharda University'}
               </span>
               <div className="h-1 w-6 sm:w-8 md:w-12 bg-aws-orange rounded"></div>
             </div>
 
             <p className="text-lg text-gray-300 font-medium">
-              Student Developer Community
+              {f.hero_para_1 ?? 'Student Developer Community'}
             </p>
           </motion.div>
 
@@ -127,11 +131,11 @@ const Hero = () => {
           >
             <div className="bg-white/10 dark:bg-gray-800/30 backdrop-blur-md rounded-2xl p-4 sm:p-6 md:p-8 border border-white/20 dark:border-gray-600/30">
               <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-white dark:text-gray-100 leading-relaxed text-center">
-                Empowering the next generation of
-                <span className="text-aws-orange font-bold"> cloud professionals</span> through
-                <span className="text-blue-400 font-bold"> hands-on learning</span>,
-                <span className="text-green-400 font-bold"> community building</span>, and
-                <span className="text-purple-400 font-bold"> innovation</span>
+                {f.hero_para_2 ?? 'Empowering the next generation of'}
+                <span className="text-aws-orange font-bold"> {f.hero_text_3 ?? 'cloud professionals'}</span> {f.hero_para_3 ?? 'through'}
+                <span className="text-blue-400 font-bold"> {f.hero_text_4 ?? 'hands-on learning'}</span>,
+                <span className="text-green-400 font-bold"> {f.hero_text_5 ?? 'community building'}</span>{f.hero_para_4 ?? ', and'}
+                <span className="text-purple-400 font-bold"> {f.hero_text_6 ?? 'innovation'}</span>
               </p>
 
               <div className="flex flex-wrap justify-center gap-2 sm:gap-3 md:gap-4 mt-4 sm:mt-6">
@@ -153,13 +157,13 @@ const Hero = () => {
             className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center mt-6 sm:mt-8 px-4"
           >
             <motion.a
-              href="#social"
+              href={f.hero_link_href_1 ?? '#social'}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="inline-flex items-center space-x-2 bg-gradient-to-r from-aws-orange to-yellow-500 text-white px-4 sm:px-6 md:px-8 py-3 sm:py-4 rounded-full text-sm sm:text-base md:text-lg font-semibold hover:shadow-2xl transition-all duration-300 w-full sm:w-auto justify-center"
             >
               <Cloud className="w-4 h-4 sm:w-5 sm:h-5" />
-              <span>Join Our Community</span>
+              <span>{f.hero_text_7 ?? 'Join Our Community'}</span>
               <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
             </motion.a>
 
@@ -172,7 +176,7 @@ const Hero = () => {
               className="inline-flex items-center space-x-2 bg-white/10 dark:bg-gray-800/30 backdrop-blur-md text-white dark:text-gray-100 px-4 sm:px-6 md:px-8 py-3 sm:py-4 rounded-full text-sm sm:text-base md:text-lg font-semibold border border-white/20 dark:border-gray-600/30 hover:bg-white/20 dark:hover:bg-gray-700/40 transition-all duration-300 w-full sm:w-auto justify-center"
             >
               <Globe className="w-4 h-4 sm:w-5 sm:h-5" />
-              <span>Explore AWS</span>
+              <span>{f.hero_text_8 ?? 'Explore AWS'}</span>
             </motion.a>
           </motion.div>
         </motion.div>

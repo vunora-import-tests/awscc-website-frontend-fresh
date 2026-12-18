@@ -1,43 +1,47 @@
 import { motion } from 'framer-motion';
 import { Calendar, MapPin, Users, Clock, ArrowRight, Award, Code, Presentation } from 'lucide-react';
+import { fetchPage, useFields, useVunoraEditScope } from '../lib/vunora';
 
 const Events = () => {
+  const { data: cmsPage } = fetchPage('app');
+  const f = useFields(cmsPage);
+  useVunoraEditScope(cmsPage, "src/components/Events.jsx");
   const upcomingEvents = [
     {
-      title: 'Hackathon Mentorship Program',
-      date: 'Sept 15, 2025',
-      time: '2-week virtual program',
-      location: 'Online Sessions',
-      attendees: 'SIH & AWS Hackathon Teams',
-      type: 'Mentorship',
+      title: (f.events_text_1 ?? 'Hackathon Mentorship Program'),
+      date: (f.events_text_2 ?? 'Sept 15, 2025'),
+      time: (f.events_text_3 ?? '2-week virtual program'),
+      location: (f.events_text_4 ?? 'Online Sessions'),
+      attendees: (f.events_text_5 ?? 'SIH & AWS Hackathon Teams'),
+      type: (f.events_text_6 ?? 'Mentorship'),
       icon: Users,
       color: 'from-aws-orange to-yellow-500',
-      description: 'Expert guidance for SIH 2025 & AWS AI Global Hackathon participants',
-      highlights: ['Industry expert sessions', 'AI/ML & cloud integration', 'Pitch refinement', 'Certificates for 80%+ attendance']
+      description: (f.events_text_7 ?? 'Expert guidance for SIH 2025 & AWS AI Global Hackathon participants'),
+      highlights: [(f.events_text_8 ?? 'Industry expert sessions'), (f.events_text_9 ?? 'AI/ML & cloud integration'), (f.events_text_10 ?? 'Pitch refinement'), (f.events_text_11 ?? 'Certificates for 80%+ attendance')]
     }
   ];
 
   const pastEvents = [
     {
-      title: 'Campus to Cloud: The AWS Cloud Club',
-      date: 'Aug 6, 2025',
+      title: (f.events_text_12 ?? 'Campus to Cloud: The AWS Cloud Club'),
+      date: (f.events_text_13 ?? 'Aug 6, 2025'),
       attendees: '49',
-      type: 'Club Launch',
-      description: 'Official launch event introducing the AWS Cloud Club and its mission to students'
+      type: (f.events_text_14 ?? 'Club Launch'),
+      description: (f.events_text_15 ?? 'Official launch event introducing the AWS Cloud Club and its mission to students')
     },
     {
-      title: 'Code to Cloud',
-      date: 'Oct 5, 2024',
+      title: (f.events_text_16 ?? 'Code to Cloud'),
+      date: (f.events_text_17 ?? 'Oct 5, 2024'),
       attendees: '158',
-      type: 'Workshop',
-      description: 'Hands-on workshop covering the journey from code development to cloud deployment'
+      type: (f.events_text_18 ?? 'Workshop'),
+      description: (f.events_text_19 ?? 'Hands-on workshop covering the journey from code development to cloud deployment')
     },
     {
-      title: 'Cloud Skill-Up: Summer Training Camp',
-      date: 'Jun 10, 2024',
+      title: (f.events_text_20 ?? 'Cloud Skill-Up: Summer Training Camp'),
+      date: (f.events_text_21 ?? 'Jun 10, 2024'),
       attendees: '154',
-      type: 'Training Camp',
-      description: 'Intensive summer training program focused on building essential cloud computing skills'
+      type: (f.events_text_22 ?? 'Training Camp'),
+      description: (f.events_text_23 ?? 'Intensive summer training program focused on building essential cloud computing skills')
     }
   ];
 
@@ -53,10 +57,10 @@ const Events = () => {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-800 dark:text-white">
-            <span className="gradient-text">Events & Activities</span>
+            <span className="gradient-text">{f.events_text_24 ?? 'Events & Activities'}</span>
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-            Join our regular workshops, seminars, and hands-on sessions to enhance your cloud computing skills
+            {f.events_para_1 ?? 'Join our regular workshops, seminars, and hands-on sessions to enhance your cloud computing skills'}
           </p>
         </motion.div>
 
@@ -64,7 +68,7 @@ const Events = () => {
         <div className="mb-16">
           <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-8 flex items-center">
             <Calendar className="w-6 h-6 text-aws-orange mr-3" />
-            Upcoming Events
+            {f.events_heading_1 ?? 'Upcoming Events'}
           </h3>
 
           <div className="space-y-6">
@@ -102,7 +106,7 @@ const Events = () => {
                           whileTap={{ scale: 0.95 }}
                           className="bg-gradient-to-r from-aws-orange to-yellow-500 text-white px-4 py-2 rounded-lg text-sm font-semibold flex items-center space-x-2 hover:shadow-lg transition-all duration-300"
                         >
-                          <span>Register</span>
+                          <span>{f.events_text_25 ?? 'Register'}</span>
                           <ArrowRight className="w-3 h-3" />
                         </motion.a>
                       </div>
@@ -130,7 +134,7 @@ const Events = () => {
                     </div>
 
                     <div className="mb-4">
-                      <h4 className="text-xs lg:text-sm font-semibold text-gray-800 dark:text-white mb-2">Program Highlights:</h4>
+                      <h4 className="text-xs lg:text-sm font-semibold text-gray-800 dark:text-white mb-2">{f.events_heading_2 ?? 'Program Highlights:'}</h4>
                       <div className="grid grid-cols-1 lg:grid-cols-2 gap-1">
                         {event.highlights?.map((highlight, idx) => (
                           <div key={idx} className="flex items-start text-xs lg:text-sm text-gray-600 dark:text-gray-300">
@@ -152,7 +156,7 @@ const Events = () => {
                       whileTap={{ scale: 0.95 }}
                       className="bg-gradient-to-r from-aws-orange to-yellow-500 text-white px-6 py-3 rounded-lg font-semibold flex items-center space-x-2 hover:shadow-lg transition-all duration-300 whitespace-nowrap"
                     >
-                      <span>Register Now</span>
+                      <span>{f.events_text_26 ?? 'Register Now'}</span>
                       <ArrowRight className="w-4 h-4" />
                     </motion.a>
                   </div>
@@ -166,7 +170,7 @@ const Events = () => {
         <div className="mb-16">
           <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-8 flex items-center">
             <Award className="w-6 h-6 text-aws-orange mr-3" />
-            Past Events
+            {f.events_heading_3 ?? 'Past Events'}
           </h3>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -195,7 +199,7 @@ const Events = () => {
 
                 <div className="flex items-center text-gray-500 dark:text-gray-400 text-sm">
                   <Users className="w-4 h-4 mr-2 text-aws-orange" />
-                  <span>{event.attendees} participants</span>
+                  <span>{event.attendees} {f.events_text_27 ?? 'participants'}</span>
                 </div>
               </motion.div>
             ))}
@@ -212,7 +216,7 @@ const Events = () => {
         >
           <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-6 flex items-center">
             <Calendar className="w-6 h-6 text-aws-orange mr-3" />
-            Recent Activities
+            {f.events_heading_4 ?? 'Recent Activities'}
           </h3>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -248,9 +252,9 @@ const Events = () => {
           className="text-center mt-16"
         >
           <div className="bg-gradient-to-r from-aws-orange to-yellow-500 rounded-2xl p-8 text-white">
-            <h3 className="text-2xl font-bold mb-4">Don't Miss Out!</h3>
+            <h3 className="text-2xl font-bold mb-4">{f.events_heading_5 ?? 'Don\'t Miss Out!'}</h3>
             <p className="mb-6 text-lg">
-              Stay updated with our latest events and workshops. Join our community to get notified.
+              {f.events_para_2 ?? 'Stay updated with our latest events and workshops. Join our community to get notified.'}
             </p>
             <motion.a
               href="#social"
@@ -259,7 +263,7 @@ const Events = () => {
               className="inline-flex items-center space-x-2 bg-white text-aws-orange px-8 py-3 rounded-lg font-semibold hover:shadow-lg transition-all duration-300"
             >
               <Calendar className="w-5 h-5" />
-              <span>Join Community</span>
+              <span>{f.events_text_28 ?? 'Join Community'}</span>
             </motion.a>
           </div>
         </motion.div>

@@ -1,35 +1,39 @@
 import { motion } from 'framer-motion';
 import { Cloud, Users, Target, Award, BookOpen, Zap } from 'lucide-react';
+import { fetchPage, useFields, useVunoraEditScope } from '../lib/vunora';
 
 const About = () => {
+  const { data: cmsPage } = fetchPage('app');
+  const f = useFields(cmsPage);
+  useVunoraEditScope(cmsPage, "src/components/About.jsx");
   const features = [
     {
       icon: Cloud,
-      title: 'Cloud Computing',
-      description: 'Learn AWS services and cloud architecture through hands-on projects'
+      title: (f.about_text_1 ?? 'Cloud Computing'),
+      description: (f.about_text_2 ?? 'Learn AWS services and cloud architecture through hands-on projects')
     },
     {
       icon: Users,
       title: 'Community',
-      description: 'Connect with like-minded students and industry professionals'
+      description: (f.about_text_4 ?? 'Connect with like-minded students and industry professionals')
     },
     {
       icon: BookOpen,
-      title: 'Workshops',
-      description: 'Regular technical workshops and certification preparation sessions'
+      title: (f.about_text_5 ?? 'Workshops'),
+      description: (f.about_text_6 ?? 'Regular technical workshops and certification preparation sessions')
     },
     {
       icon: Award,
-      title: 'Certifications',
-      description: 'Guidance and support for AWS certification exams'
+      title: (f.about_text_7 ?? 'Certifications'),
+      description: (f.about_text_8 ?? 'Guidance and support for AWS certification exams')
     }
   ];
 
   const stats = [
-    { number: '700+', label: 'Active Members' },
-    { number: '5+', label: 'Mega Events Conducted' },
-    { number: '3+', label: 'Workshops' },
-    { number: '25+', label: 'Chit Chat sessions' }
+    { number: '700+', label: (f.about_text_9 ?? 'Active Members') },
+    { number: '5+', label: (f.about_text_10 ?? 'Mega Events Conducted') },
+    { number: '3+', label: (f.about_text_11 ?? 'Workshops') },
+    { number: '25+', label: (f.about_text_12 ?? 'Chit Chat sessions') }
   ];
 
   return (
@@ -44,11 +48,10 @@ const About = () => {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-800 dark:text-white">
-            <span className="gradient-text">About Our Club</span>
+            <span className="gradient-text">{f.about_text_13 ?? 'About Our Club'}</span>
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-            AWS Cloud Club at Sharda University is a student-driven community focused on 
-            cloud computing education, hands-on learning, and professional development.
+            {f.about_para_1 ?? 'AWS Cloud Club at Sharda University is a student-driven community focused on cloud computing education, hands-on learning, and professional development.'}
           </p>
         </motion.div>
 
@@ -81,7 +84,7 @@ const About = () => {
           className="text-center mb-16"
         >
           <h3 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white">
-            <span className="gradient-text">Why Join Us?</span>
+            <span className="gradient-text">{f.about_text_14 ?? 'Why Join Us?'}</span>
           </h3>
         </motion.div>
 
@@ -116,29 +119,26 @@ const About = () => {
         >
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h3 className="text-3xl font-bold text-gray-800 dark:text-white mb-6">Our Mission</h3>
+              <h3 className="text-3xl font-bold text-gray-800 dark:text-white mb-6">{f.about_heading_1 ?? 'Our Mission'}</h3>
               <p className="text-gray-600 dark:text-gray-300 text-lg leading-relaxed mb-6">
-                To create a vibrant community of cloud enthusiasts who learn, build, and innovate 
-                together. We bridge the gap between academic learning and industry requirements 
-                through practical AWS training and real-world projects.
+                {f.about_para_2 ?? 'To create a vibrant community of cloud enthusiasts who learn, build, and innovate together. We bridge the gap between academic learning and industry requirements through practical AWS training and real-world projects.'}
               </p>
               <div className="flex items-center space-x-4">
                 <div className="flex items-center space-x-2">
                   <Target className="w-5 h-5 text-aws-orange" />
-                  <span className="text-gray-700 dark:text-gray-300 font-medium">Skill Development</span>
+                  <span className="text-gray-700 dark:text-gray-300 font-medium">{f.about_text_15 ?? 'Skill Development'}</span>
                 </div>
                 <div className="flex items-center space-x-2">
                   <Zap className="w-5 h-5 text-aws-orange" />
-                  <span className="text-gray-700 dark:text-gray-300 font-medium">Innovation</span>
+                  <span className="text-gray-700 dark:text-gray-300 font-medium">{f.about_text_16 ?? 'Innovation'}</span>
                 </div>
               </div>
             </div>
             <div className="relative">
               <div className="bg-gradient-to-br from-aws-orange to-yellow-500 rounded-2xl p-8 text-white">
-                <h4 className="text-2xl font-bold mb-4">Join Us Today!</h4>
+                <h4 className="text-2xl font-bold mb-4">{f.about_heading_2 ?? 'Join Us Today!'}</h4>
                 <p className="mb-6">
-                  Start your cloud journey with us and become part of the next generation 
-                  of cloud professionals.
+                  {f.about_para_3 ?? 'Start your cloud journey with us and become part of the next generation of cloud professionals.'}
                 </p>
                 <motion.a
                   href="#social"
@@ -147,7 +147,7 @@ const About = () => {
                   className="inline-flex items-center space-x-2 bg-white text-aws-orange px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all duration-300"
                 >
                   <Users className="w-5 h-5" />
-                  <span>Join Community</span>
+                  <span>Join {f.about_text_3 ?? 'Community'}</span>
                 </motion.a>
               </div>
             </div>

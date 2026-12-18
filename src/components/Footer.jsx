@@ -1,7 +1,10 @@
 import { motion } from 'framer-motion';
 import { Cloud, Heart, ExternalLink, Mail, MapPin, Phone, Github, Twitter, Linkedin, Instagram } from 'lucide-react';
+import { fetchSharedBlock, useSharedFields } from '../lib/vunora';
 
 const Footer = () => {
+  const sb = fetchSharedBlock('9a802a0eb4342b83');
+  const f = useSharedFields(sb.data);
   const quickLinks = [
     { name: 'About Us', href: '#about' },
     { name: 'Events', href: '#events' },
@@ -25,18 +28,18 @@ const Footer = () => {
           <div className="flex flex-col space-y-4">
             <div className="flex items-center space-x-3">
               <img 
-                src="/logo.jpg" 
-                alt="AWS Cloud Club Logo" 
+                src={f.image_src_1 ?? '/logo.jpg'} 
+                alt={f.image_alt_1 ?? 'AWS Cloud Club Logo'} 
                 className="h-10 w-10 rounded-lg shadow-md object-cover"
               />
               <div>
-                <h3 className="text-lg font-bold text-white">AWS Cloud Club</h3>
-                <p className="text-aws-orange text-sm">Sharda University</p>
+                <h3 className="text-lg font-bold text-white">{f.heading_1 ?? 'AWS Cloud Club'}</h3>
+                <p className="text-aws-orange text-sm">{f.para_1 ?? 'Sharda University'}</p>
               </div>
             </div>
             
             <p className="text-gray-400 dark:text-gray-300 text-sm max-w-md">
-              Empowering students with cloud computing knowledge through workshops and community collaboration.
+              {f.para_2 ?? 'Empowering students with cloud computing knowledge through workshops and community collaboration.'}
             </p>
           </div>
           
@@ -64,12 +67,12 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="border-t border-gray-700 dark:border-gray-600 mt-6 pt-4 flex flex-col md:flex-row justify-between items-center space-y-2 md:space-y-0">
           <p className="text-gray-400 dark:text-gray-300 text-xs">
-            © 2025 AWS Cloud Club Sharda University. All rights reserved.
+            {f.para_3 ?? '© 2025 AWS Cloud Club Sharda University. All rights reserved.'}
           </p>
           <div className="flex items-center space-x-2 text-xs text-gray-500 dark:text-gray-400">
-            <span>Made with</span>
+            <span>{f.text_1 ?? 'Made with'}</span>
             <Heart className="h-3 w-3 text-red-500" />
-            <span>by AWS Cloud Club Team</span>
+            <span>{f.text_2 ?? 'by AWS Cloud Club Team'}</span>
           </div>
         </div>
       </div>
