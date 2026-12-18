@@ -1,8 +1,11 @@
 import { motion } from 'framer-motion'
 import { useTheme } from '../contexts/ThemeContext'
 import { fetchSharedBlock, useSharedFields } from '../lib/vunora'
+import { fetchPage, useVunoraEditScope } from '../lib/vunora'
 
 const ThemeToggle = () => {
+  const { data: cmsPage } = fetchPage('app')
+  useVunoraEditScope(cmsPage, "src/components/ThemeToggle.jsx")
   const sb = fetchSharedBlock('17ec66ca0d90a863')
   const f = useSharedFields(sb.data)
   const { isDark, toggleTheme } = useTheme()
@@ -13,7 +16,7 @@ const ThemeToggle = () => {
       className="relative p-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-200"
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
-      aria-label={f.motion_button_aria_label_1 ?? 'Toggle theme'}
+      aria-label={'Toggle theme'}
     >
       <div className="relative w-6 h-6">
         {/* Sun Icon */}
