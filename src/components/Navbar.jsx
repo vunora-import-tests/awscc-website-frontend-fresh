@@ -2,16 +2,19 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Menu, X, Cloud, Users, Calendar, Mail, Home, Info, Phone } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
+import { fetchSharedBlock, useSharedFields } from '../lib/vunora';
 
 const Navbar = () => {
+  const sb = fetchSharedBlock('d503ca785b033bde');
+  const f = useSharedFields(sb.data);
   const [isOpen, setIsOpen] = useState(false);
 
   const navItems = [
-    { name: 'Home', href: '#home', icon: Home },
-    { name: 'About', href: '#about', icon: Info },
-    { name: 'Events', href: '#events', icon: Calendar },
-    { name: 'Team', href: '#team', icon: Users },
-    { name: 'Contact', href: '#contact', icon: Phone },
+    { name: (f.text_1 ?? 'Home'), href: '#home', icon: Home },
+    { name: (f.text_2 ?? 'About'), href: '#about', icon: Info },
+    { name: (f.text_3 ?? 'Events'), href: '#events', icon: Calendar },
+    { name: (f.text_4 ?? 'Team'), href: '#team', icon: Users },
+    { name: (f.text_5 ?? 'Contact'), href: '#contact', icon: Phone },
   ];
 
   return (
@@ -30,8 +33,8 @@ const Navbar = () => {
           >
             <div className="relative">
               <img 
-                src="/logo.jpg" 
-                alt="AWS Cloud Club Logo" 
+                src={f.image_src_1 ?? '/logo.jpg'} 
+                alt={f.image_alt_1 ?? 'AWS Cloud Club Logo'} 
                 className="h-10 w-10 rounded-lg shadow-md object-cover"
               />
               <motion.div
@@ -42,9 +45,9 @@ const Navbar = () => {
             </div>
             <div className="hidden sm:flex flex-col">
               <span className="text-lg font-bold text-gray-800 dark:text-white">
-                AWS Cloud Club
+                {f.text_6 ?? 'AWS Cloud Club'}
               </span>
-              <span className="text-xs text-gray-600 dark:text-gray-300">Sharda University</span>
+              <span className="text-xs text-gray-600 dark:text-gray-300">{f.text_7 ?? 'Sharda University'}</span>
             </div>
           </motion.div>
 

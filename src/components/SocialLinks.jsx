@@ -9,57 +9,61 @@ import {
   Instagram,
   ExternalLink
 } from 'lucide-react';
+import { fetchPage, useFields, useVunoraEditScope } from '../lib/vunora';
 
 const SocialLinks = () => {
+  const { data: cmsPage } = fetchPage('app');
+  const f = useFields(cmsPage);
+  useVunoraEditScope(cmsPage, "src/components/SocialLinks.jsx");
   const socialLinks = [
     {
-      name: 'Email',
+      name: (f.social_links_text_3 ?? 'Email'),
       url: 'mailto:awscloudclub.sharda.univeristy@gmail.com',
       icon: Mail,
       color: 'from-red-500 to-red-600',
-      description: 'Get in touch with us'
+      description: (f.social_links_text_4 ?? 'Get in touch with us')
     },
     {
-      name: 'Meetup',
+      name: (f.social_links_text_5 ?? 'Meetup'),
       url: 'https://www.meetup.com/aws-cloud-club-at-sharda-university',
       icon: Calendar,
       color: 'from-red-400 to-pink-500',
-      description: 'Join our events'
+      description: (f.social_links_text_6 ?? 'Join our events')
     },
     {
-      name: 'Discord',
+      name: (f.social_links_text_7 ?? 'Discord'),
       url: 'https://discord.gg/Eys77mrks5',
       icon: MessageCircle,
       color: 'from-indigo-500 to-purple-600',
-      description: 'Chat with community'
+      description: (f.social_links_text_8 ?? 'Chat with community')
     },
     {
-      name: 'WhatsApp',
+      name: (f.social_links_text_9 ?? 'WhatsApp'),
       url: 'https://chat.whatsapp.com/IVxC3m2QF3t3W66dEswyyJ',
       icon: MessageSquare,
       color: 'from-green-500 to-green-600',
-      description: 'Quick updates'
+      description: (f.social_links_text_10 ?? 'Quick updates')
     },
     {
-      name: 'Twitter',
+      name: (f.social_links_text_1 ?? 'Twitter'),
       url: 'https://x.com/awscloudclubsu',
       icon: Twitter,
       color: 'from-blue-400 to-blue-600',
-      description: 'Follow our updates'
+      description: (f.social_links_text_11 ?? 'Follow our updates')
     },
     {
-      name: 'LinkedIn',
+      name: (f.social_links_text_12 ?? 'LinkedIn'),
       url: 'https://www.linkedin.com/company/aws-cloud-club-sharda-university',
       icon: Linkedin,
       color: 'from-blue-600 to-blue-800',
-      description: 'Professional network'
+      description: (f.social_links_text_13 ?? 'Professional network')
     },
     {
-      name: 'Instagram',
+      name: (f.social_links_text_2 ?? 'Instagram'),
       url: 'https://www.instagram.com/aws_cloud_club_su/',
       icon: Instagram,
       color: 'from-pink-500 to-purple-600',
-      description: 'Visual updates'
+      description: (f.social_links_text_14 ?? 'Visual updates')
     }
   ];
 
@@ -74,10 +78,10 @@ const SocialLinks = () => {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-800 dark:text-white">
-            <span className="gradient-text">Connect With Us</span>
+            <span className="gradient-text">{f.social_links_text_15 ?? 'Connect With Us'}</span>
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-            Join our vibrant community across multiple platforms and stay updated with the latest in cloud technology
+            {f.social_links_para_1 ?? 'Join our vibrant community across multiple platforms and stay updated with the latest in cloud technology'}
           </p>
         </motion.div>
 
@@ -117,7 +121,7 @@ const SocialLinks = () => {
                 {/* External Link Icon */}
                 <div className="flex items-center justify-between">
                   <span className="text-xs sm:text-sm font-medium text-gray-500 dark:text-gray-400">
-                    Click to join
+                    {f.social_links_text_16 ?? 'Click to join'}
                   </span>
                   <ExternalLink className="w-3 h-3 sm:w-4 sm:h-4 text-gray-400 dark:text-gray-500" />
                 </div>
@@ -137,10 +141,10 @@ const SocialLinks = () => {
         >
           <div className="glass-effect bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-2xl p-8 max-w-2xl mx-auto border border-white/20 dark:border-gray-700/30">
             <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-4">
-              Ready to Start Your Cloud Journey?
+              {f.social_links_heading_1 ?? 'Ready to Start Your Cloud Journey?'}
             </h3>
             <p className="text-gray-600 dark:text-gray-300 mb-6">
-              Join hundreds of students already learning and building with AWS cloud technologies
+              {f.social_links_para_2 ?? 'Join hundreds of students already learning and building with AWS cloud technologies'}
             </p>
             <motion.a
               href="https://www.meetup.com/aws-cloud-club-at-sharda-university"
@@ -151,7 +155,7 @@ const SocialLinks = () => {
               className="inline-flex items-center space-x-2 bg-gradient-to-r from-aws-orange to-yellow-500 text-white px-8 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-300"
             >
               <Calendar className="w-5 h-5" />
-              <span>Register for Events</span>
+              <span>{f.social_links_text_17 ?? 'Register for Events'}</span>
             </motion.a>
           </div>
         </motion.div>

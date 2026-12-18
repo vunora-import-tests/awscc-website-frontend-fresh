@@ -1,8 +1,12 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, MapPin, Phone, Clock, Send, MessageCircle, Users, Calendar, CheckCircle } from 'lucide-react';
+import { fetchPage, useFields, useVunoraEditScope } from '../lib/vunora';
 
 const Contact = () => {
+  const { data: cmsPage } = fetchPage('app');
+  const f = useFields(cmsPage);
+  useVunoraEditScope(cmsPage, "src/components/Contact.jsx");
   const [showSuccess, setShowSuccess] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -32,43 +36,43 @@ const Contact = () => {
   const contactInfo = [
     {
       icon: Mail,
-      title: 'Email Us',
-      info: 'awscloudclub.sharda.university@gmail.com',
-      description: 'Send us your queries anytime'
+      title: (f.contact_text_2 ?? 'Email Us'),
+      info: (f.contact_text_3 ?? 'awscloudclub.sharda.university@gmail.com'),
+      description: (f.contact_text_4 ?? 'Send us your queries anytime')
     },
     {
       icon: MapPin,
-      title: 'Visit Us',
-      info: 'Sharda University, Greater Noida',
-      description: 'Plot No. 32-34, Knowledge Park III'
+      title: (f.contact_text_5 ?? 'Visit Us'),
+      info: (f.contact_text_6 ?? 'Sharda University, Greater Noida'),
+      description: (f.contact_text_7 ?? 'Plot No. 32-34, Knowledge Park III')
     },
     {
       icon: Clock,
-      title: 'Meet us anytime on discord',
+      title: (f.contact_text_8 ?? 'Meet us anytime on discord'),
       info: 'https://discord.gg/Eys77mrks5',
-      description: 'Regular club meetings and activities'
+      description: (f.contact_text_9 ?? 'Regular club meetings and activities')
     }
   ];
 
   const quickActions = [
     {
       icon: MessageCircle,
-      title: 'Join Discord',
-      description: 'Chat with community members',
+      title: (f.contact_text_10 ?? 'Join Discord'),
+      description: (f.contact_text_11 ?? 'Chat with community members'),
       link: 'https://discord.gg/Eys77mrks5',
       color: 'from-indigo-500 to-purple-600'
     },
     {
       icon: Users,
-      title: 'Join WhatsApp',
-      description: 'Get quick updates',
+      title: (f.contact_text_12 ?? 'Join WhatsApp'),
+      description: (f.contact_text_13 ?? 'Get quick updates'),
       link: 'https://chat.whatsapp.com/IVxC3m2QF3t3W66dEswyyJ',
       color: 'from-green-500 to-green-600'
     },
     {
       icon: Calendar,
-      title: 'Meetup Events',
-      description: 'Register for events',
+      title: (f.contact_text_14 ?? 'Meetup Events'),
+      description: (f.contact_text_15 ?? 'Register for events'),
       link: 'https://www.meetup.com/aws-cloud-club-at-sharda-university',
       color: 'from-red-500 to-pink-600'
     }
@@ -86,10 +90,10 @@ const Contact = () => {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-800 dark:text-white">
-            <span className="gradient-text">Get In Touch</span>
+            <span className="gradient-text">{f.contact_text_16 ?? 'Get In Touch'}</span>
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-            Have questions or want to join our community? We'd love to hear from you!
+            {f.contact_para_1 ?? 'Have questions or want to join our community? We\'d love to hear from you!'}
           </p>
         </motion.div>
 
@@ -101,7 +105,7 @@ const Contact = () => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-8">Contact Information</h3>
+            <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-8">{f.contact_heading_1 ?? 'Contact Information'}</h3>
             
             <div className="space-y-6 mb-8">
               {contactInfo.map((item, index) => (
@@ -126,7 +130,7 @@ const Contact = () => {
             </div>
 
             {/* Quick Actions */}
-            <h4 className="text-xl font-bold text-gray-800 dark:text-white mb-6">Quick Connect</h4>
+            <h4 className="text-xl font-bold text-gray-800 dark:text-white mb-6">{f.contact_heading_2 ?? 'Quick Connect'}</h4>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {quickActions.map((action, index) => (
                 <motion.a
@@ -157,7 +161,7 @@ const Contact = () => {
             viewport={{ once: true }}
             className="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg"
           >
-            <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-6">Send us a Message</h3>
+            <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-6">{f.contact_heading_3 ?? 'Send us a Message'}</h3>
             
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* FormSubmit Configuration */}
@@ -174,74 +178,74 @@ const Contact = () => {
                 >
                   <CheckCircle className="h-5 w-5 text-green-600 dark:text-green-400" />
                   <div>
-                    <p className="text-green-800 dark:text-green-200 font-medium">Message sent successfully!</p>
-                    <p className="text-green-600 dark:text-green-300 text-sm">We'll get back to you soon.</p>
+                    <p className="text-green-800 dark:text-green-200 font-medium">{f.contact_para_2 ?? 'Message sent successfully!'}</p>
+                    <p className="text-green-600 dark:text-green-300 text-sm">{f.contact_para_3 ?? 'We\'ll get back to you soon.'}</p>
                   </div>
                 </motion.div>
               )}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                    First Name
+                    {f.contact_text_18 ?? 'First Name'}
                   </label>
                   <input
                     type="text"
                     name="first_name"
                     required
                     className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg focus:ring-2 focus:ring-aws-orange focus:border-transparent transition-all duration-300"
-                    placeholder="Your first name"
+                    placeholder={f.contact_input_placeholder_1 ?? 'Your first name'}
                   />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                    Last Name
+                    {f.contact_text_19 ?? 'Last Name'}
                   </label>
                   <input
                     type="text"
                     name="last_name"
                     required
                     className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg focus:ring-2 focus:ring-aws-orange focus:border-transparent transition-all duration-300"
-                    placeholder="Your last name"
+                    placeholder={f.contact_input_placeholder_2 ?? 'Your last name'}
                   />
                 </div>
               </div>
               
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Email Address
+                  {f.contact_text_20 ?? 'Email Address'}
                 </label>
                 <input
                   type="email"
                   name="email"
                   required
                   className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg focus:ring-2 focus:ring-aws-orange focus:border-transparent transition-all duration-300"
-                  placeholder="your.email@example.com"
+                  placeholder={f.contact_input_placeholder_3 ?? 'your.email@example.com'}
                 />
               </div>
               
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Subject
+                  {f.contact_text_21 ?? 'Subject'}
                 </label>
                 <input
                   type="text"
                   name="_subject"
                   required
                   className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg focus:ring-2 focus:ring-aws-orange focus:border-transparent transition-all duration-300"
-                  placeholder="What's this about?"
+                  placeholder={f.contact_input_placeholder_4 ?? 'What\'s this about?'}
                 />
               </div>
               
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Message
+                  {f.contact_text_17 ?? 'Message'}
                 </label>
                 <textarea
                   rows="5"
                   name="message"
                   required
                   className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg focus:ring-2 focus:ring-aws-orange focus:border-transparent transition-all duration-300 resize-none"
-                  placeholder="Tell us more about your inquiry..."
+                  placeholder={f.contact_textarea_placeholder_1 ?? 'Tell us more about your inquiry...'}
                 ></textarea>
               </div>
               
@@ -257,7 +261,7 @@ const Contact = () => {
                 } text-white`}
               >
                 <Send className={`w-5 h-5 ${isSubmitting ? 'animate-pulse' : ''}`} />
-                <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
+                <span>{isSubmitting ? (f.contact_text_22 ?? 'Sending...') : (f.contact_text_23 ?? 'Send Message')}</span>
               </motion.button>
             </form>
           </motion.div>
@@ -271,19 +275,18 @@ const Contact = () => {
           viewport={{ once: true }}
           className="mt-16 bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg text-center"
         >
-          <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-4">Visit Our Campus</h3>
+          <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-4">{f.contact_heading_4 ?? 'Visit Our Campus'}</h3>
           <p className="text-gray-600 dark:text-gray-300 mb-6">
-            Located in the heart of Greater Noida, Sharda University provides a vibrant 
-            environment for learning and innovation. Join us for our regular meetups and events!
+            {f.contact_para_4 ?? 'Located in the heart of Greater Noida, Sharda University provides a vibrant environment for learning and innovation. Join us for our regular meetups and events!'}
           </p>
           <div className="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6">
             <div className="flex items-center space-x-2 text-gray-600 dark:text-gray-300">
               <MapPin className="w-5 h-5 text-aws-orange" />
-              <span>Knowledge Park III, Greater Noida, UP 201310</span>
+              <span>{f.contact_text_24 ?? 'Knowledge Park III, Greater Noida, UP 201310'}</span>
             </div>
             <div className="flex items-center space-x-2 text-gray-600 dark:text-gray-300">
               <Phone className="w-5 h-5 text-aws-orange" />
-              <span>+91-120-4570000</span>
+              <span>{f.contact_text_25 ?? '+91-120-4570000'}</span>
             </div>
           </div>
         </motion.div>
