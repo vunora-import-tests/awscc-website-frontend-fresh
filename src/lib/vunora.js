@@ -427,6 +427,7 @@ function vunoraStoreHook(subscribe, version) {
 // ── The browser's first render draws what the server drew ────────────────
 const vunoraSeedIds = new WeakMap();
 const vunoraSeedValues = new Map();
+const vunoraLoadedPages = new WeakMap();
 function vunoraTagSeed(value, id) {
     if (value !== null && typeof value === 'object')
         vunoraSeedIds.set(value, id);
@@ -476,6 +477,9 @@ const useVunoraHydrationView = typeof vunoraReact18.useSyncExternalStore === 'fu
             useVunoraSeedOut(id === undefined ? undefined : instance, value);
             return id !== undefined && !VUNORA_SEEDS_PAGE ? null : value;
         }
+        const loaded = hydrating && value !== null && typeof value === 'object' ? vunoraLoadedPages.get(value) : undefined;
+        if (loaded !== undefined)
+            return loaded;
         if (id === undefined)
             return value;
         const seeded = vunoraSeedFor(instance ?? id);
@@ -772,6 +776,7 @@ export function readFields(page) {
 export const useVunoraEditScope = typeof window === 'undefined'
     ? function serverVunoraEditScope() { }
     : function useVunoraEditScopeClient(page, sourceFile) {
+        useVunoraContentStore();
         const editRef = page && page.id ? `pages:${page.id}` : null;
         React.useEffect(() => {
             if (!editRef || !sourceFile || !isVunoraPreview())
@@ -1223,8 +1228,13 @@ const useDraftSections = typeof window === 'undefined'
         const draft = pageId === undefined ? undefined : vunoraDraftSections.get(pageId);
         return draft === undefined ? initial : draft;
     };
+const useVunoraSectionsPage = VUNORA_SEEDS_PAGE
+    ? function vunoraSeededPage(page) {
+        return page;
+    }
+    : useVunoraHydrationView;
 export function VunoraSections(props) {
-    const live = useLivePreview(props.page);
+    const live = useLivePreview(useVunoraSectionsPage(props.page));
     const pageId = live && live.id !== undefined && live.id !== null ? String(live.id) : undefined;
     const list = useDraftSections(pageId, live?.sections);
     const instances = resolveVunoraSections(list, Object.keys(props.sections), props.fallback);
@@ -1478,19 +1488,99 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
 }
 export { subscribeToVunoraContent };
 const cache = new Map();
+async function vunoraReadPage(slug, locale) {
+    const url = `${API_URL}/api/pages?where[slug][equals]=${encodeURIComponent(slug)}` +
+        `&where[website][equals]=${encodeURIComponent(String(WEBSITE_ID))}` +
+        (locale ? `&locale=${encodeURIComponent(locale)}&fallback-locale=none` : '');
+    const j = await vunoraReadJson(url);
+    return vunoraWithDefaultRows(slug, locale, j?.docs?.[0] ?? null, (base) => vunoraReadPageDoc(slug, base));
+}
+const VUNORA_LOADED_START = '{"vunoraReads":';
+const vunoraLoadedTexts = new Map();
+function vunoraLoadedReads(text) {
+    if (typeof text !== 'string' || text.indexOf(VUNORA_LOADED_START) !== 0)
+        return null;
+    const held = vunoraLoadedTexts.get(text);
+    if (held)
+        return held;
+    let reads = {};
+    try {
+        reads = JSON.parse(text).vunoraReads;
+    }
+    catch {
+        reads = {};
+    }
+    if (vunoraLoadedTexts.size >= 20)
+        vunoraLoadedTexts.delete(vunoraLoadedTexts.keys().next().value);
+    vunoraLoadedTexts.set(text, reads);
+    return reads;
+}
+const vunoraLoadedViews = new WeakMap();
+function vunoraLoadedView(value, loaded) {
+    const view = vunoraLoadedViews.get(value) ?? { ...value };
+    vunoraLoadedViews.set(value, view);
+    vunoraLoadedPages.set(view, loaded);
+    return view;
+}
 export function fetchPage(slug, opts = {}) {
     const key = `${slug}:${opts.locale ?? 'default'}`;
-    if (!API_URL || !WEBSITE_ID || vunoraOwnLanguage(opts.locale)) {
+    const loaded = (opts.loaded === undefined
+        ? undefined
+        : (vunoraLoadedReads(opts.loaded)?.['page|' + key] ?? null));
+    if (loaded !== undefined && typeof window === 'undefined')
+        return { data: loaded, settled: true, unavailable: false };
+    const read = vunoraPageRead(slug, opts.locale);
+    if (loaded && read.data)
+        read.data = vunoraLoadedView(read.data, loaded);
+    else if (loaded && !cache.has(key))
+        read.data = loaded;
+    return read;
+}
+function vunoraPageRead(slug, locale) {
+    const key = `${slug}:${locale ?? 'default'}`;
+    if (!API_URL || !WEBSITE_ID || vunoraOwnLanguage(locale)) {
         cache.set(key, null);
         return { data: null, settled: true, unavailable: false };
     }
-    const url = `${API_URL}/api/pages?where[slug][equals]=${encodeURIComponent(slug)}` +
-        `&where[website][equals]=${encodeURIComponent(WEBSITE_ID)}` +
-        (opts.locale ? `&locale=${encodeURIComponent(opts.locale)}&fallback-locale=none` : '');
-    return vunoraUnavailable('page', key, vunoraRead('page', cache, key, async () => {
-        const j = await vunoraReadJson(url);
-        return vunoraWithDefaultRows(slug, opts.locale, j?.docs?.[0] ?? null, (base) => vunoraReadPageDoc(slug, base));
-    }));
+    return vunoraUnavailable('page', key, vunoraRead('page', cache, key, () => vunoraReadPage(slug, locale)));
+}
+async function vunoraLoaderRead(id, serverRead, browserRead) {
+    if (typeof window !== 'undefined') {
+        if (!browserRead().settled)
+            await vunoraInflight.get(id);
+        return browserRead().data;
+    }
+    const failed = vunoraFailures.get(id);
+    if (failed) {
+        if (Date.now() - failed.at < vunoraBackoffMs(failed.count))
+            return null;
+        vunoraFailures.set(id, { ...failed, at: Date.now() });
+    }
+    try {
+        const value = await serverRead();
+        vunoraFailures.delete(id);
+        return value;
+    }
+    catch (err) {
+        if (!vunoraFailures.has(id) && vunoraFailures.size >= 500) {
+            vunoraFailures.delete(vunoraFailures.keys().next().value);
+        }
+        vunoraFailures.set(id, { at: Date.now(), count: (failed?.count ?? 0) + 1, outage: vunoraIsOutage(err) });
+        return null;
+    }
+}
+async function vunoraLoaderText(reads) {
+    const answers = await Promise.all(reads.map(async ([id, answer]) => [id, await answer]));
+    const found = answers.filter(([, answer]) => answer !== null && answer !== undefined);
+    return found.length > 0 ? JSON.stringify({ vunoraReads: Object.fromEntries(found) }) : null;
+}
+export async function loadPage(slug, opts = {}) {
+    if (!API_URL || !WEBSITE_ID || vunoraOwnLanguage(opts.locale))
+        return null;
+    const id = 'page|' + `${slug}:${opts.locale ?? 'default'}`;
+    return vunoraLoaderText([
+        [id, vunoraLoaderRead(id, () => vunoraReadPage(slug, opts.locale), () => vunoraPageRead(slug, opts.locale))],
+    ]);
 }
 function vunoraUnavailable(ns, key, read) {
     return Object.defineProperty(read, 'unavailable', {
